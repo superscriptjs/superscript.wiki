@@ -1,3 +1,3 @@
 Welcome to the superscript wiki!
 
-- maybe we can add some more detailed docs here?
+Draft documentation can be found here (due to the fact that the editor is also required to edit scripts): https://github.com/silentrob/superscript-editor/wiki/Documentation
