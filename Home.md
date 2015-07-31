@@ -1,4 +1,4 @@
-# What is this thing?
+# What is SuperScript?
 
 SuperScript is a dialog system + bot engine for creating human-like conversation chat bots. It exposes an expressive script for crafting dialogue and features text-expansion using WordNet and information retrieval and extraction using ConceptNet.
 
