@@ -1,3 +1,9 @@
+***
+The documentation is work in progress, you can see the latest version in Google Docs [here](https://docs.google.com/document/d/1tk-Jk4YK1k23dbUspJgOsV6SrQS3BCiw4iczVHoKu0k/edit#heading=h.r48vleenpcco). This wiki is still incomplete.
+***
+
+
+
 # What is SuperScript?
 
 SuperScript is a dialog system + bot engine for creating human-like conversation chat bots. It exposes an expressive script for crafting dialogue and features text-expansion using WordNet and information retrieval and extraction using ConceptNet.
