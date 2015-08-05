@@ -1,5 +1,3 @@
-
-## Topics
 A topic is way to group triggers and replies together in some arbitrary, or logical way. There are no limit to how many topics you create. SuperScript will continue to try to find matches for your input outside of your current topic.
 
 All dialogue belongs to a topic and even if you do not select any topics, those triggers and replies will be stored in the random topic.
