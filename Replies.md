@@ -1,6 +1,3 @@
-
-
-# Replies
 We have seen examples of replies in some of the above examples. Replies appear exactly as they are written–grammar, mistakes and all.
 
 ### Basic replies
