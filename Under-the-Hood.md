@@ -1,13 +1,13 @@
 SuperScript is quite different from other chatbot scripts, despite being inspired by RiveScript and Chatscript
 
-### Architecture
+#### Architecture
 * SuperScript is JavaScript only and runs only on Node.js
 * It is Asynchronous top to bottom
 * It has handles input differently, the input is converted into a message Object and processed a little differently. The message object contains various other things like parts of speech and words broken down by nouns, adverbs etc.
 * The system is well tested
 * The parsing is broken out into a completely separate step to speed up boot time and allow for other systems to plugin.
 
-### Scripting
+#### Scripting
 * wildcards are not captured
 * added variable and exact length wildcards (from chatscript)
 * triggers will try to match both raw input and lemmatized input (like chatscript)
