@@ -17,6 +17,8 @@ SuperScript is quite different from other chatbot scripts, despite being inspire
 
 Learning has been reimagined as well. The system supports fact triples, and their is a global database as well as a per user memory. The best place to see some examples of the scripting and how the features work is in the tests.
 
+## Debugging
+
 Making sure everything is working can be time consuming and frustrating. Start with the basics, check for warnings and error messages. All of SuperScript uses debug and should make finding the problem much easier.
 ```
 $  DEBUG=*,-Utils node_modules/superscript/bin/parse.js
