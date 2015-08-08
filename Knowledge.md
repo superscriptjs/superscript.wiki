@@ -1,3 +1,8 @@
+***
+[[Introduction|Home]] — [[Triggers]] — [[Replies]] — [[Conversations]] — [[Topics]] — [[Plugins and Functions]] — **Knowledge** — [[Under the Hood]]
+***
+
+
 # Knowledge
 
 This introduces a new element called **facts**. Facts are triples aiming to provide common knowledge to your bot. They can be also used in generating part of a reply, by replacing a word in the reply.
@@ -33,3 +38,6 @@ _![Warning](http://www.techspot.com/images2/buttons/info-red-icon.gif) Additiona
 This table is filled with details about users (facts and variables) through conversations and using `^save(key,value)` and `^createUserFact(s,p,o)`
 
 _![Warning](http://www.techspot.com/images2/buttons/info-red-icon.gif) Additional details & examples needed._
+
+***
+Continue to [[Under the Hood]]
