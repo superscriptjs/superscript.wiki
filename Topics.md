@@ -1,3 +1,9 @@
+***
+[[Introduction|Home]] — [[Triggers]] — [[Replies]] — [[Conversations]] — **Topics** — [[Plugins and Functions]] — [[Knowledge]] — [[Under the Hood]]
+***
+
+# Topics
+
 A topic is way to group triggers and replies together in some arbitrary, or logical way. There are no limit to how many topics you create. SuperScript will continue to try to find matches for your input outside of your current topic. All dialogue belongs to a topic and even if you do not select any topics, those triggers and replies will be stored in the random topic.
 
 ## Creating a new topic
@@ -60,21 +66,19 @@ Topic changing only sets the recommended next topic on the next reply but does n
 Everytime the system tries to match an input, there are two special topics that run, one before your current topic, and one after. We call them pre and post hooks or topics. If you need some trigger to be tested on every pass either before or after the regular triggers, this is where you would put it. Pre and Post topics have a slightly different behavior, but function the same as normal topics. (for more details see Topic Flow below)
 
 ## Topic flags
-Topics can have a flag attached to them that modifies its behaviour. keep, system and nostay.
+Topics can have a flag attached to them that modifies its behaviour: keep, system and nostay.
 
-### Keep flag
-Keep is designed to disable to default behavior of exhausting triggers, if you want the bot to say things over and over again, and apply keep just after the topic definition.
+* `keep` is designed to disable to default behavior of exhausting triggers, if you want the bot to say things over and over again, and apply keep just after the topic definition.
+* `system` topics do not appear in the normal topic flow and you must provide your own way to access them, usually the `^respond(topic_name)` function works great for that. See [[Plugins and Functions]]
+* `nostay` can be used to bounce from one topic, but return back to the previous topic right after. It might be a good way to break the flow up and allow the possibility to change the topic, but not do so forcefully.
 
-### System flag
-System topics do not appear in the normal topic flow and you must provide your own way to access them, usually the ^respond(topic_name) function works great for that.
-
-### Nostay flag
-Nostay can be used to bounce from one topic, but return back to the previous topic right after. It might be a good way to break the flow up and allow the possibility to change the topic, but not do so forcefully.
+_![Warning](http://www.techspot.com/images2/buttons/info-red-icon.gif) Additional details & examples needed._
 
 ## Topic flow
+
 As noted earlier, the topic logic has improved to allow for easier scripting, and your bot should have access to more gambits. It is important that your topics have well defined keywords, this will help when trying to figure out what topic to check next.
 
-The basic flow for each message cycle is as follows (keep in mind that system topics will never appear in the normal flow):
+Whenever we get an input from the user, the system will look for an answer in the following topics, in order. Keep in mind that system topics will never appear in the normal flow (unless they are the current topic):
 
 1. Pre topic
 2. Current topic
@@ -85,3 +89,6 @@ The basic flow for each message cycle is as follows (keep in mind that system to
 You can match more than once. Providing your match does not produce any output, the system will keep looking for matches. This is extra helpful when you have plugins or functions that try to do extra parsing on the message or make assumptions that may be false.
 
 Note that the goal of SuperScript is to create human-like chatbots, and this is why the topic flow is not as deterministic as RiveScript or Hubot. The lack of keep and arbitrary feeling rules for picking or switching topics makes creating deterministic bots more difficult, but it is better for simulating how real people act (“Hey, I got bored and changed the topic to something else, maybe”).
+
+***
+Continue to [Plugins and Functions]
