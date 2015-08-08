@@ -1,3 +1,10 @@
+***
+[[Introduction|Home]] — **Triggers** — [[Replies]] — [[Conversations]] — [[Topics]] — [[Plugins and Functions]] — [[Knowledge]] — [[Under the Hood]]
+***
+
+
+# Triggers
+
 Triggers form the basis of all chat conversation and create a regular expression to match input on. In SuperScript, triggers are identified by `+ ` in front of them, and replies by `- `. The example below is a simple gambit and includes a trigger and a reply:
 
 ```
@@ -125,11 +132,12 @@ Optionals can be used to check for extra/optional words. Optionals are not captu
 * Matches **my big red balloon**
 * Matches **my red balloon is awesome**
 * Matches **my big red balloon is awesome**
+* Does not match **my big red balloon awesome**
 
-## Wordnet Expansion
+## WordNet expansion
 
 WordNet is a database of words and ontology including hypernym, synonyms and lots of other neat relationships between words. SuperScript is using the raw WordNet library, as well it has expanded it to include fact triples and provide even more relationships, through its scripted fact graph database.
-These terms are expanded by using a tilde ~ before the word you want to expand.
+These terms are expanded by using a tilde `~` before the word you want to expand.
 
 ```
 + I ~like ~sport
@@ -175,9 +183,10 @@ The <noun> only matches the first noun in the lookup, where <nouns> matches all 
 
 
 ## Question types
+
 We can identify questions (with or without the ending question mark) in the input, so you can create specific rules (by using ? to begin your trigger pattern in SuperScript, or selecting from the droplist in the editor.
 ```
-+ Will you do *                              | All question types ▾
+?:Will you do *
 - Hmmm, let me get back to you on that.
 ```
 
@@ -187,109 +196,92 @@ SuperScript can go one step further and disseminate between different question t
 * Yes/No questions
 * Tag questions (He is bald, isn’t he?)
 
-**Examples**
 ```
-+ *store       |   Question word ▾
+?:WH * store
 ```
 
-matches **Who went to the store?** and also **Why did you go to the store?** but will fail to match **Is this your store?**
+* Matches **Who went to the store?**
+* Matches **Why did you go to the store?**
+* Does not match **Is this your store?**
 
 ```
-+ Is your car *       |   Choice question ▾
+?:CH is your car *
 ```
-matches **Is your car green or blue?** but will fail to match **Is your car green?**
 
+* Matches **Is your car green or blue?**
+* Does not match **Is your car green?**
 
 ## Input types
-We can also match based on the type of input. In the future, we may look at other types of classification that follow more linguistic types like speech acts (http://www.wikiwand.com/en/Speech_act) and adjacency pairs.
+
+We can also match based on the type of input. In the future, we may look at other types of classification that follow more linguistic types like [speech acts](http://www.wikiwand.com/en/Speech_act) and adjacency pairs.
 
 SuperScript supports 8 broad categories and over 40 sub-categories with 80% accuracy:
+
 ```
-**ABBR		abbreviation**
-  abb		abbreviation
-  exp		expression abbreviated
-**ENTY		entities**
-  animal	animals
-  body		organs of body
-  color		colors
-  creative	inventions, books and other creative pieces
-  currency	currency names
-  event		events
-  food		food
-  instrument	musical instrument
-  lang		languages
-  letter		letters like a-z
-  other		other entities
-  plant		plants
-  product	products
-  religion	religions
-  sport   	sports
-  substance	elements and substances
-  symbol	symbols and signs
-  technique	techniques and methods
-  term    	equivalent terms
-  vehicle 	vehicles
-  word    	words with a special property
-**DESC      	description and abstract concepts**
-  def     	definition of sth.
-  desc    	description of sth.
-  manner  	manner of an action
-  reason  	reasons
-**HUM       	human beings**
-  group   	a group or organization of persons
-  ind     	an individual
-  title		title of a person
-  desc    	description of a person
-**LOC       	locations**
-  city    	cities
-  country 	countries
-  mountain	mountains
-  other   	other locations
-  state   	states
-**NUM       	numeric values**
-  code    	postcodes, phone number or other codes
-  count   	number of sth.
-  expression	numeric mathematical expression
-  date    	dates
-  distance	linear measures
-  money   	prices
-  order   	ranks
-  other   	other numbers
-  period  	the lasting time of sth.
-  percent 	fractions
-  speed   	speed
-  temp    	temperature
-  size    	size, area and volume
-  weight  	weight
+ABBR           - abbreviation
+  abb          - abbreviation
+  exp          - expression abbreviated
+ENTY           - entities
+  animal       - animals
+  body         - organs of body
+  color        - colors
+  creative     - inventions, books and other creative pieces
+  currency     - currency names
+  event        - events
+  food         - food
+  instrument   - musical instrument
+  lang         - languages
+  letter       - letters like a-z
+  other        - other entities
+  plant        - plants
+  product      - products
+  religion     - religions
+  sport        - sports
+  substance    - elements and substances
+  symbol       - symbols and signs
+  technique    - techniques and methods
+  term         - equivalent terms
+  vehicle      - vehicles
+  word         - words with a special property
+DESC           - description and abstract concepts
+  def          - definition of sth.
+  desc         - description of sth.
+  manner       - manner of an action
+  reason       - reasons
+HUM            - human beings
+  group        - a group or organization of persons
+  ind          - an individual
+  title        - title of a person
+  desc         - description of a person
+LOC            - locations
+  city         - cities
+  country      - countries
+  mountain     - mountains
+  other        - other locations
+  state        - states
+NUM            - numeric values
+  code         - postcodes, phone number or other codes
+  count        - number of sth.
+  expression   - numeric mathmatical expression
+  date         - dates
+  distance     - linear measures
+  money        - prices
+  order        - ranks
+  other        - other numbers
+  period       - the lasting time of sth.
+  percent      - fractions
+  speed        - speed
+  temp         - temperature
+  size         - size, area and volume
+  weight       - weight
 ```
 
 Here are some examples:
-```
-+ * phone *          |?:NUM:code ▾
-```
-will match **My phone is 415-315 9862.**
 
-Input types are different from concepts or parts of speech because they are made up of more than one word. LOC, for example, usually starts with “Where” then drills into a region or other complementary word.
-
-## Conversations
-For conversation to really flow you need to have more than one exchange. can recall the previous thing said and continue to build off of that:
 ```
-+ *
-- What is your favorite color? ```
-                                 + *1
-                                 - This is my favorite color, too!
-                                 ```
-```
-In SuperScript syntax, it looks like this:
-```
-+ * 
-- What is your favorite color?
-
-  + *1
-  % What is your favorite color?
-  - This is my favorite color, too!
+?:NUM:code * phone *
 ```
 
-Let's walk though this example. Some input comes into the system and the open wildcard matches and replies with **What is your favorite color?**. When the next input comes into the system, we first check the history and see if the previous reply has more dialogue. This is noted by the **% What is your favorite color?** line in SuperScript. We pull the next trigger, in this case it is ***1** meaning one word. The bot then replies with **This is my favorite color, too!**.
+* Matches **My phone is 415-315 9862.**
 
-In conversations like this, we always try to match forward, but once there is no more matches we don't walk back up the tree, we reset back to the Random Topic. Also, * in conversation threads have the same weight as topic level * wildcards.
+Input types are different from concepts or parts of speech because they are made up of more than one word. `LOC`, for example, usually starts with “Where” then drills into a region or other complementary word.
