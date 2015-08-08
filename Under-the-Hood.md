@@ -1,13 +1,17 @@
+# Technical Details
+
 SuperScript is quite different from other chatbot scripts, despite being inspired by RiveScript and Chatscript
 
 #### Architecture
-* SuperScript is JavaScript only and runs only on Node.js
-* It is Asynchronous top to bottom
-* It has handles input differently, the input is converted into a message Object and processed a little differently. The message object contains various other things like parts of speech and words broken down by nouns, adverbs etc.
-* The system is well tested
+
+* SuperScript is JavaScript only and runs only on Node.js.
+* It is asynchronous top to bottom.
+* It handles input differently, the input is converted into a message object and processed a little differently. The message object contains various other things like parts of speech and words broken down by nouns, adverbs etc.
+* The system is well tested.
 * The parsing is broken out into a completely separate step to speed up boot time and allow for other systems to plugin.
 
 #### Scripting
+
 * wildcards are not captured
 * added variable and exact length wildcards (from chatscript)
 * triggers will try to match both raw input and lemmatized input (like chatscript)
@@ -15,27 +19,28 @@ SuperScript is quite different from other chatbot scripts, despite being inspire
 * replies are exhausted by default but can be kept with a keep flag.
 * Wordnet and concept expansion is built in.
 
-Learning has been reimagined as well. The system supports fact triples, and their is a global database as well as a per user memory. The best place to see some examples of the scripting and how the features work is in the tests.
+Learning has been reimagined as well. The system supports fact triples, and there is a global database, as well as one per user memory. The best place to see some examples of the scripting and how the features work is in the tests folder in the repository.
 
-## Debugging
+# Debugging
 
 Making sure everything is working can be time consuming and frustrating. Start with the basics, check for warnings and error messages. All of SuperScript uses debug and should make finding the problem much easier.
+
 ```
 $  DEBUG=*,-Utils node_modules/superscript/bin/parse.js
 ```
 
-This says, lets see everything except things from the Util library. During the parse setup, we will load Normalizer, Parse each line, then sort the results prior to saving them.
-
-Once you are confident all files, have been properly parsed you will have a data.json file. Or some other file if you choose to output to a different name.
+This means "let's see everything in console logs, except things from the Util library". During the parse setup, we will load **normalizer**, parse each line, then sort the results prior to saving them. Once you are confident all files have been properly parsed, you will have a `data.json` file (or some other file if you choose to output to a different name).
 
 Make sure the file is not empty, null or incomplete. It should have a few sections and each trigger you entered will be in their along with extra metadata.
 
 Start the bot in debug mode.
+
 ```
 $  DEBUG=*,-Utils node server.js
 ```
 
-Assuming you copied over the telnet server example. Here is output from my example bot Brit.
+Assuming you copied over the telnet server example, here is output from my example bot Brit.
+
 ```
 DEBUG=*,-Utils node server.js 
 Script Loading Plugin +0ms ./plugins oppisite
@@ -88,6 +93,7 @@ TCP server running on port 2000.
 This walks through the entire initialization process, showing various plugins loaded and is waiting to start chatting. Once I open a telnet connection, we get much more output.
 
 The message will walk through every piece of the framework showing how it gets to the final output. Usually the most important part of this process is to see what the message object looks like given your input, and how  GetReply tries to match it with a given trigger.
+
 ```
 GetReply Searching their topic 'random' for a match... +2ms
 GetReply itorTopic +0ms __pre__
@@ -107,6 +113,7 @@ GetReply We like this choice +0ms okay ~somethingmadeup {topic=car}
 If you recall, the system will process pre topics, than your current topic, followed by the post topics, in our case the default random topic.
 
 If you notice for each trigger, we will have two
+
 ```
 GetReply Try to match 'test' against 9b9265b ((?:.*?)) +1ms
 ```
