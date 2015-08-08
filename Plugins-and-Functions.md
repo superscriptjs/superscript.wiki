@@ -1,3 +1,11 @@
+***
+[[Introduction|Home]] — [[Triggers]] — [[Replies]] — [[Conversations]] — [[Topics]] — **Plugins and Functions** — [[Knowledge]] — [[Under the Hood]]
+***
+
+# Plugins and Functions
+
+A plugin is a collection of functions (see below for details or look at individual functions from the [[Functions Reference]]).
+
 ## Functions
 
 This is where things get interesting. Replies can execute a custom function where they have access to the entire message object, the user object and other resources like the fact databases. You can also pass parameters to the functions from captured input parts:
@@ -42,30 +50,9 @@ The final reply will be **We are done**. The above example is contrived, remembe
 
 There will be an entire new section on custom functions, but for now, explore the inside the `plugins` folder and review the test suite to get a better picture of some of the things possible.
 
-### Function examples
+### Filters
 
-These functions are shipped with SuperScript:
-
-* **^getWeather(location)** will do this
-* **time.js** plugin has these functions for today’s date:
-* * **^getSeason()** returns season (spring, summer, fall, winter)
-* * **^getDate()** returns date (3, January 2015)
-* * **^getDateTomorrow()** returns tommorrow's date (4, January 2015)
-* * **^getTime()** returns "The time is 9:00"
-* * **^getTimeOfDay()** returns "morning", "afternoon" or "night"
-* * **^getDayOfWeek()** returns day of week (Monday, Tuesday)
-* * **^getMonth()** returns month (January)
-* **math.js** plugin allows performing math functions
-* * **^evaluateExpression(parameter)** returns "I think it is (answer)" or "What do I look like, a computer?" if not valid.
-* * **^numToRoman(parameter)** returns "I think it is (the roman number)"
-* * **^numToHex(parameter)** returns "I think it is (hex equivalent)"
-* * **^numToBinary(parameter)** returns "I think it is (binary equivalent)"
-* * **^numMissing(parameters)** returns "I think it is (number)" for a trigger like "what number is missing from 1, 3, 5, 7"
-* * **^numSequence(parameters)** returns "I think it is N" to find a number missing from an arithmetic or geometric sequence
-
-## Filters
-
-Filters are funtions used to filter out replies or triggers from being used. They are like using conditional logic in your app, and are actually functions (plugins) which return a TRUE or FALSE value. In the SuperScript Editor, filters have their own text box with an auto complete.
+Filters are functions used to filter out replies or triggers from being used. They are like using conditional logic in your app, and are actually functions (plugins) which return a TRUE or FALSE value. In the SuperScript Editor, filters have their own text box with an auto complete.
 
 ```
 + i am *1
@@ -79,18 +66,7 @@ In this example the ^functionX() is evaluated when we are making the decision to
 - {^hasName(false)} ^save(name,<cap1>) Nice to meet you, <cap1>!
 - {^hasName(true)}  I know, you already told me your name!
 ```
-`^hasName` checks to see if we know the user’s name, and if we don’t, (false) then we save the name using the `^save`, then say **Nice to meet you, Name!**. Then when we hit this trigger again, `^hasName(true)` will be filtered in, and reply with a cheeky remark, **I know, you already told me your name!**.
-
-Filter functions are not just for replies, and they can be applied to triggers too:
-
-```
-+ I like * 
-- I like <cap1>, too!
-```
-
-The syntax is identical to filters in replies, this function `^not(fish)` will return false if the message contains the word fish.
-
-## Out of bound data
+### Out of bound data
 
 We can pass extra metadata back to the client, using a specific function, `^addMessageProp(key,value)`. The reply object can have extra properties added on from any reply.
 
@@ -121,66 +97,9 @@ Another frequent case can be injecting HTML content in the reply:
 ```
 Rendering these props should be addressed by the client layer (web interface, mobile app, SMS etc.)
 
-## Topic functions
-
-### ^respond()
-
-The `^respond(topic_name)` function is used in the reply it takes the current input and check it against the selected topic more matches. Once it gets to the end of the topic it will unwind its way back and continue checking in the normal path.
-
-```
-> topic random
-
-  + * i *
-  - ^respond(i_topic)
-
-  + * you *
-  - ^respond(you_topic)
-
-< topic
-
-> topic i_topic
-
-  + i am not *
-  - No, you aren’t!
-
-  + i am *1
-  - Yes, you are!
-
-< topic
-
-> topic you_topic
-
-  + you are not *
-  - No, I am not!
-
-  + you are *1
-  - Yes, I am!
-
-< topic
-```
-
-When the user says **I am not a robot!** the system will match it with the `* i *` rule and look first for a reply in gambits in the **i_topic** topic
-
-###^topicRedirect(topic_name,trigger)
-
-`^topicRedirect(topic,trigger)` is used in the reply and is very similar to reply redirects except they redirect you to a reply in a specific topic.
-
-```
-> topic random
-
-  + say something random
-  - ^topicRedirect(something_random,__say__)
-
-< topic
-
-> topic something_random
-
-  + __say__
-  - Wind on the face is not good for you.
-  - I watched Mr. Dressup as a kid.
-
-< topic
-```
+***
+For more functions, check [[Functions Reference]]
+***
 
 ## Writing plugins
 
