@@ -1,3 +1,7 @@
+***
+[[Introduction|Home]] — [[Triggers]] — [[Replies]] — **Conversations** — [[Topics]] — [[Plugins and Functions]] — [[Knowledge]] — [[Under the Hood]]
+***
+
 # Conversations
 
 For conversation to really flow you need to have more then one exchange. We use a % command to recall the previous thing said and continue to build off of that.
@@ -20,3 +24,6 @@ Let's walk through this example:
 Please note that:
 * In the current version of SuperScript, the line with the previous reply match (the `%` line) comes after, and not before, the matching gambit with `+` command
 * In conversations like this, we always try to match forward, but once there is no more matches we don't walk back up the tree, we reset back to the Random Topic. Also, `*` in conversation threads have the same weight as topic level `*` wildcards.
+
+***
+Continue to [[Topics]]
