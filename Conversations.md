@@ -1,20 +1,22 @@
-## Conversations
+# Conversations
+
 For conversation to really flow you need to have more then one exchange. We use a % command to recall the previous thing said and continue to build off of that.
 
 ```
 + * 
 - What is your favorite color?
 
-
   + *1
-  % What is your favorite color?
-  - <cap> is mine too.
+  % What is your favorite color
+  - <cap> is my favorite color, too.
 ```
 
-So let's walk though this example. Some input comes into the system and the open wildcard matches and replies with `What is your favorite color?`
+Let's walk through this example:
 
-When the next input comes into the system, it tries to match it with all the possible patterns, and at the same time looks for any previous responses, i.e.. statements starting with a `%`. In this case, their is a previous response, i.e.. `% What is your favorite color?` line.
+1. The user says something, and this is matched by the `*` generic wildcard. The bot then replies with **What is your favorite color?**.
+2. When the next input from the user comes into the system, we first check the history and see if the previous reply has more dialogue. This is noted by the `% What is your favorite color?` line in SuperScript.
+3. We then pull the next trigger, in this case it is `*1*` meaning one word. The bot then replies with **<cap> is my favorite color, too!** (where <cap> is the user input).
 
-It check the user history for try and match the previous response, and if it matches, That particular gambit is selected. In this case it is `*1` meaning one word. The bot then replies with `<cap> is mine too`. replacing that one word with `<cap>`.
+> Note 1: In the current version of SuperScript, the line with the previous reply match (the `%` line) comes after, and not before, the matching gambit with `+` command
 
-Note that, in the current version, the line with previous reply match i.e.. the `%` command will come after, and not before, the matching gambit with `+` command
+> Note 2: In conversations like this, we always try to match forward, but once there is no more matches we don't walk back up the tree, we reset back to the Random Topic. Also, * in conversation threads have the same weight as topic level * wildcards.
