@@ -1,3 +1,10 @@
+***
+[[Introduction|Home]] — [[Triggers]] — **Replies** — [[Conversations]] — [[Topics]] — [[Plugins and Functions]] — [[Knowledge]] — [[Under the Hood]]
+***
+
+
+# Replies
+
 We have seen examples of replies in some of the above examples. Replies appear exactly as they are written–grammar, mistakes and all.
 
 ### Basic replies
@@ -66,3 +73,6 @@ will match **Hello my friend!** and reply with one of these three replies:
 * **Howdy! How are you today?**
 
 Unlike regular replies, these are truly random (not a random sequence), meaning you can get the same reply even three times in a row. When using a redirect, it should be a NxM random combination, providing each N has a redirect to M.
+
+***
+Continue to [[Conversations]]
