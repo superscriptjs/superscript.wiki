@@ -30,4 +30,5 @@ The message pipeline contains many steps, and varies from other implementations.
 * **Input**: the message sent by the user to the bot.
 * **Reply**: a specific reply given by the bot under certain conditions, and is part of a gambit. A reply can also have a series of gambits attached to them thus creating a thread of conversation.
 
+***
 Continue to [[Triggers]]
