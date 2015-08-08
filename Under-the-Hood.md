@@ -1,3 +1,7 @@
+***
+[[Introduction|Home]] — [[Triggers]] — [[Replies]] — [[Conversations]] — [[Topics]] — [[Plugins and Functions]] — [[Knowledge]] — **Under the Hood**
+***
+
 # Technical Details
 
 SuperScript is quite different from other chatbot scripts, despite being inspired by RiveScript and Chatscript
