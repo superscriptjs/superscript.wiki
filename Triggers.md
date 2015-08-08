@@ -285,3 +285,6 @@ Here are some examples:
 * Matches **My phone is 415-315 9862.**
 
 Input types are different from concepts or parts of speech because they are made up of more than one word. `LOC`, for example, usually starts with “Where” then drills into a region or other complementary word.
+
+***
+Continue to [[Replies]]
