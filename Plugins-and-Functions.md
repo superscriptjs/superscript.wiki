@@ -37,7 +37,7 @@ The results of the callback will replace the function name. You can even nest fu
 + ^nestedAFunction()
 ```
 
-```
+```javascript
 exports.nestedAFunction = function(cb) {
   cb(null, "We ^nestedBFunction()");
 }
@@ -78,7 +78,7 @@ We can pass extra metadata back to the client, using a specific function, `^addM
 
 In the above example, if the user asks **Can you text me the name of the place?**, the system will check if the system has the user’s phone number (using the `^hasNumber` filter). If the user does not have a phone number, the reply will be **Can I have your phone number, please?** If the user has a phone number, the generated reply object looks like this:
 
-```
+```json
 { 
   string: "34345 Old Yale Rd.", 
   medium: "txt", 
@@ -153,7 +153,7 @@ Because you are in the fun wild world of Node.js you can also install any librar
 
 For this you just need to pass it into the bot options, when creating the new superscript bot object. Here is an example:
 
-```
+```javascript
 var superscript = require("superscript");
 
 var options = {};
