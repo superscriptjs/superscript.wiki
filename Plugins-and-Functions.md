@@ -17,7 +17,7 @@ This is where things get interesting. Replies can execute a custom function wher
 
 Functions are stored in plugins (sets of related functions), which are imported from the `plugins` folder at load time and are async Node.js functions:
 
-```
+```javascript
 exports.getWeather = function(city, cb) {
   cb(null, "It is probably sunny in " + city);
 }
