@@ -91,4 +91,4 @@ You can match more than once. Providing your match does not produce any output, 
 Note that the goal of SuperScript is to create human-like chatbots, and this is why the topic flow is not as deterministic as RiveScript or Hubot. The lack of keep and arbitrary feeling rules for picking or switching topics makes creating deterministic bots more difficult, but it is better for simulating how real people act (“Hey, I got bored and changed the topic to something else, maybe”).
 
 ***
-Continue to [Plugins and Functions]
+Continue to [[Plugins and Functions]]
