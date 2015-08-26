@@ -11,11 +11,11 @@ SuperScript is a dialog system + bot engine for creating human-like conversation
 ## What comes in the box
 
 * Dialog engine
-* Multi-user platform for easy intergration with group chat systems
-* Message pipeline with POS tagging, sentence analysys and question tagging
+* Multi-user platform for easy integration with group chat systems
+* Message pipeline with POS tagging, sentence analysis and question tagging
 * Extensible plugin architecture
 * A built in graph database using LevelDB and each user has their own SubLevelDB.
-* [ConceptNet](http://conceptnet5.media.mit.edu/), a feneral purpose database for knowledge extraction.
+* [ConceptNet](http://conceptnet5.media.mit.edu/), a general purpose database for knowledge extraction.
 * [WordNet](http://wordnet.princeton.edu/), a database for word and concept expansion.
 
 ## How it works
