@@ -56,7 +56,7 @@ If you have more than one thing you want to capture, just add a number to the `<
 * Generic wildcards and optionals are not captured.
 * Variable length, precise length, min-max wildcards, alternates, wordnet keywords and parts of speech are captured.
 
-## Redirecting `{@__reply__}``
+## Redirecting `{@__reply__}`
 Sometimes you want to reuse the same reply/set of replies in more than one gambit. Instead of duplicating, you can define this set of replies in a new gambit, then redirect to it (we use double underscore to delimit it rather to avoid confusing it with regular gambits, it’s not a technical requirement):
 ```
 + hello my friend
