@@ -12,14 +12,14 @@ We have seen examples of replies in some of the above examples. Replies appear e
 + Hello *
 - Hi, good to see you!
 ```
-If you write more replies, the system will choose a random one, deliver it to the user and then discard it, so it is never used again. If the user asks the same question again, he will be delivered one of the remaining answers and that answer is discarded, too, and the process repeats until there are no more answers. So it is a good idea to have a few replies for every trigger. This will also keep your dialogue less robotic and more natural.
+If you write more replies, the system will choose a random one, deliver it to the user and then discard it, so it is never used again. If the user asks the same question again, he will be delivered one of the remaining answers and that answer is discarded, too, and the process repeats until there are no more answers. So it is a good idea to have a few replies for every trigger. This will also keep your dialogue less robotic and more natural. (Note: the system only checks for the past 10 messages when it discards replies).
 ```
 + Hello *
 - Hi, good to see you!
 - Hey, welcome back!
 - Hello to you too!
 ```
-If we don’t want an answer to be discarded from a set of replies, we can add **{keep}** in front of it. This is especially useful in conversations, or to make sure the user gets a reply anytime.
+If we don’t want an answer to be discarded from a set of replies, we can add **{keep}** in front of it. This is especially useful in conversations, or to make sure the user gets a reply anytime. Also, this is recommended if the trigger is very open (i.e. `*`), to make sure there is always a fallback reply.
 ```
 + Hello *
 - {keep} Hi, good to see you!
