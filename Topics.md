@@ -80,11 +80,11 @@ As noted earlier, the topic logic has improved to allow for easier scripting, an
 
 Whenever we get an input from the user, the system will look for an answer in the following topics, in order. Keep in mind that system topics will never appear in the normal flow (unless they are the current topic):
 
-1. Pre topic
+1. `pre` topic
 2. Current topic
-3. Next best matched topic(s)
-4. Any remaining non-system topics
-5. Post topic
+3. Next best matched topic(s). Matching is done by using [TF-IDF](https://en.wikipedia.org/wiki/Tf–idf) on the input and topic keywords—[tech details here](https://github.com/silentrob/superscript/blob/master/lib/topics/topic.js#L172-L196).
+4. Any remaining non-system topics, including `random`
+5. `post` topic
 
 You can match more than once. Providing your match does not produce any output, the system will keep looking for matches. This is extra helpful when you have plugins or functions that try to do extra parsing on the message or make assumptions that may be false.
 
