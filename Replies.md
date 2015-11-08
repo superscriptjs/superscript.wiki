@@ -74,5 +74,11 @@ will match **Hello my friend!** and reply with one of these three replies:
 
 Unlike regular replies, these are truly random (not a random sequence), meaning you can get the same reply even three times in a row. When using a redirect, it should be a NxM random combination, providing each N has a redirect to M.
 
+Besides using the above inline redirect, replies can use redirect functions:
+
+* Replies can use a `respond(topicName)` function to redirect and search in another topic, including hidden topics.
+* Replies can use a `topicRedirect(topicName,trigger)` function to redirect to a certain gambit in another topic.
+
+More details about these functions [are here](https://github.com/silentrob/superscript/wiki/Functions-Reference#respond). All of these things can be nested in any order to create even more compled rules and conversations. For example, a reply can redirect to another gambit which calls a function that changes the topic and searches for another topic to find a matching gambit.
 ***
 Continue to [[Conversations]]
