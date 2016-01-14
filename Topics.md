@@ -63,12 +63,12 @@ Topic changing only sets the recommended next topic on the next reply but does n
 
 ## Topic hooks
 
-Everytime the system tries to match an input, there are two special topics that run, one before your current topic, and one after. We call them pre and post hooks or topics. If you need some trigger to be tested on every pass either before or after the regular triggers, this is where you would put it. Pre and Post topics have a slightly different behavior, but function the same as normal topics. (for more details see Topic Flow below)
+Everytime the system tries to match an input, there are two special topics that run, one before your current topic, and one after. We call them pre and post hooks or topics. If you need some trigger to be tested on every pass either before or after the regular triggers, this is where you would put it. Pre and Post topics have a slightly different behavior, including keeping their replies (see `keep` flag in [Topic Flags](https://github.com/silentrob/superscript/wiki/Topics#topic-flags)), but otherwise function the same as normal topics. (for more details see [Topic Flow](https://github.com/silentrob/superscript/wiki/Topics#topic-flow) below)
 
 ## Topic flags
 Topics can have a flag attached to them that modifies its behaviour: keep, system and nostay.
 
-* `keep` is designed to disable to default behavior of exhausting triggers, if you want the bot to say things over and over again, and apply keep just after the topic definition.
+* `keep` is designed to disable to default behavior of exhausting triggers, if you want the bot to say things over and over again, and apply keep just after the topic definition. Note that `pre` and `post` [Topic Hooks](https://github.com/silentrob/superscript/wiki/Topics#topic-hooks) automatically use this behaviour.
 * `system` topics do not appear in the normal topic flow and you must provide your own way to access them, usually the `^respond(topic_name)` function works great for that. See [[Plugins and Functions]]
 * `nostay` can be used to bounce from one topic, but return back to the previous topic right after. It might be a good way to break the flow up and allow the possibility to change the topic, but not do so forcefully.
 
