@@ -24,7 +24,7 @@ Each topic has these properties:
 * topic name (mandatory): unique, no spaces
 * keywords (optional) help with the topic flow
 
-Keywords are useful when you have two topics with the same triggers but different replies. So if the input `I like tacos` matches against replies in two different topics, the topic that has 'taco' as a key word will get preference.
+Keywords are useful when you have two topics with the same triggers but different replies. So if the input `I like tacos` matches against replies in two different topics, the topic that has `tacos` as a key word will get preference.
 
 > Note: Unlike in RiveScript, in SuperScript topics cannot be nested!
 
