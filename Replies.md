@@ -39,7 +39,7 @@ You can use alternates in replies, same as in inputs:
 will reply with **Hi, good to see you!** or **Hi, great to see you!**. This allows you to be more diverse in replies, without writing separate replies.
 
 
-## Capturing data back
+## Capturing data from the input line
 Sometimes you want to return the result of what was said back to the user in the reply. This is easily done by using the `<cap>` tag in replies.
 ```
 + my name is *2
@@ -53,6 +53,20 @@ If you have more than one thing you want to capture, just add a number to the `<
 + *1 is taller than *2
 - Are you sure that <cap1> is taller than <cap2>?
 ```
+
+You will also have the *previous* captured data available.
+
+```
++ my name is *1
+- Nice to meet you <cap1>?
+
+// Next reply
++ what is my name?
+- You just said it was <pcap1>
+```
+_pcap_ is previous captured data.
+
+
 * Generic wildcards and optionals are not captured.
 * Variable length, precise length, min-max wildcards, alternates, wordnet keywords and parts of speech are captured.
 
