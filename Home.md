@@ -15,9 +15,12 @@ SuperScript is a dialog system + bot engine for creating human-like conversation
 * Message pipeline with POS tagging, sentence analysis and question tagging
 * Extensible plugin architecture
 * A built in graph database using LevelDB and each user has their own SubLevelDB.
-* [ConceptNet](http://conceptnet5.media.mit.edu/), a general purpose database for knowledge extraction.
+* Works with [ConceptNet](http://conceptnet5.media.mit.edu/), a general purpose database for knowledge extraction.
 * [WordNet](http://wordnet.princeton.edu/), a database for word and concept expansion.
 
+## Where can I use this?
+SuperScript is platform agnostic. There are example clients for Slack and Telnet and has been tested on Twillio, IRC, Slack, WebRTC, SocketIO, Telegram and TCP.
+ 
 ## How it works
 
 The message pipeline contains many steps, and varies from other implementations. When input comes into the system we convert the input into a message object. The message object contains multiple permutations of the original object and has been analyzed for parts of speech and question classification. The message is first handled by the reasoning system, before being sent to the dialog engine for processing.
