@@ -166,7 +166,7 @@ When input comes into the system, we tag it and analyze it to help make sense of
 * Matches **Tom is taller than Mary**
 * Matches **John is less disciplined than Jack**.
 
-Note that pronouns are a subclass of nouns, so **I**, **you**, **her** will match both `<noun>` and `<pronoun>`. For an input like **I’m an engineer**, the system will normalize it to ** I am an engineer** then tag it:
+Note that pronouns are a subclass of nouns, so **I**, **you**, **her** will match both `<noun>` and `<pronoun>`. For an input like **I’m an engineer**, the system will normalize it to **I am an engineer** then tag it:
 
 ```
 taggedWords: 
