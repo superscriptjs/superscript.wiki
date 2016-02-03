@@ -176,10 +176,10 @@ taggedWords:
     [ 'engineer', 'NN' ],
 ```
 
-The <noun> only matches the first noun in the lookup, where <nouns> matches all nouns, therefore
-* I am a <noun> will match **I am a I **
-* I am a <nouns> Will match **I am a I** or** I am an engineer**
-* I am a <noun2> Will match **I am a cow** or **I am an engineer**
+The `<noun>` only matches the first noun in the lookup, where `<nouns>` matches all nouns, therefore
+* I am a `<noun>` will match **I am a I **
+* I am a `<nouns>` Will match **I am a I** or** I am an engineer**
+* I am a `<noun2>` Will match **I am a cow** or **I am an engineer**
 
 
 ## Question types
