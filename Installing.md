@@ -3,3 +3,7 @@
 ***
 
 Under construction
+
+For a quick start see this page on the main website
+
+http://superscriptjs.com/starter/quickstart
