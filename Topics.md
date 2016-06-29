@@ -32,19 +32,6 @@ Keywords are useful when you have two topics with the same triggers but differen
 
 A topic can include any number of gambits, and the system will try to match them in the order they are written in the imported SuperScript file. You can sort the gambits in the editor automatically (the greediest trigger will be sorted last), or by drag & drop.
 
-### Weight
-
-In SuperScript syntax, the default sorting can be overridden by using {weight=XX} in the input (note that this is different from Rivescript, where weight is used in replies):
-```
-+ * John {weight=80}
-- Hello there
-
-+ hello * {weight=90}
-- Who are you?
-```
-
-In the above example, **Hello John** will be matched by the second rule, because of the weighting.
-
 ## Changing to a new topic
 
 To switch to a new topic, you can use {topic=topic_name} in the reply:
