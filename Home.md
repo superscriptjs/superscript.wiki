@@ -6,7 +6,7 @@
 
 ## What is SuperScript?
 
-SuperScript is a dialog system and bot engine for creating human-like conversation chat bots. It exposes an expressive script for crafting dialogue and features text-expansion using WordNet and information retrieval and extraction using ConceptNet.
+SuperScript is a dialog system and bot engine for creating human-like conversation chat bots. It exposes an expressive script for crafting dialogue and features text-expansion using WordNet and information retrieval using a LevelDB graph system.
 
 ## What comes in the box
 
@@ -15,7 +15,6 @@ SuperScript is a dialog system and bot engine for creating human-like conversati
 * Message pipeline with POS tagging, sentence analysis and question tagging
 * Extensible plugin architecture
 * A built in graph database using LevelDB and each user has their own SubLevelDB.
-* Works with [ConceptNet](http://conceptnet5.media.mit.edu/), a general purpose database for knowledge extraction.
 * [WordNet](http://wordnet.princeton.edu/), a database for word and concept expansion.
 
 ## Where can I use this?
