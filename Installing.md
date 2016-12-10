@@ -2,8 +2,51 @@
 [[Introduction|Home]] — [[Triggers]] — [[Replies]] — [[Conversations]] — [[Topics]] — [[Plugins and Functions]] — [[Knowledge]] — [[Under the Hood]]
 ***
 
-Under construction
+# Installing SuperScript
 
-For a quick start see this page on the main website
+## Installing Dependencies
 
-http://superscriptjs.com/starter/quickstart
+SuperScript has a dependency on Node JS and Mongo. Please make sure they are installed prior to beginning.
+
+There are two good ways to get up and running fast. We suggest using bot-init, but you can also clone a template. Both ways are outlined here!
+
+## Using bot-init
+
+If you'd like to run the bot-init script to get you up and running quickly, first install SuperScript globally:
+
+```
+npm install -g superscript
+```
+
+If you've installed superscript globally (`npm install -g superscript`), a good way to get your new bot up and running is by running the `bot-init` script:
+
+```
+bot-init myBotName --clients telnet,slack
+cd myBotName
+npm install
+```
+
+This will create a bot in a new 'myBotName' folder in your current directory. You can specify the clients you want with the `--clients` flag (currently bot-init only supports Slack and Telnet).
+
+Then all you need to do is parse the example script, build the server, and run!
+
+```
+parse
+npm run build
+npm run start
+```
+
+The `parse` step is another script that will compile your SuperScript script into a JSON file. By default, it will look in the `chat` folder. Have a look in there for the example script. You can try adding some more rules:
+
+```
++ hello world
+- Hi from your bot.
+```
+
+
+### Cloning a template
+
+Alternatively, check out the [`hello-superscript`](https://github.com/silentrob/hello-superscript) repo for a clean starting point to building your own bot. There's no guarantee at present that this is using the latest version of SuperScript. If you've built a bot that you think would make a great template for users to get started with, feel free to add it to this page!
+
+***
+Continue to [[Triggers]]

@@ -15,12 +15,6 @@ In the above example `~sport` is expanded **in both the gambit and reply**, and 
 
 _![Warning](http://www.techspot.com/images2/buttons/info-red-icon.gif) Additional details & examples needed._
 
-## Concepts
-
-Conceptnet is used differently than facts, and can provided actual replies. This lays in plugins at the moment (reason.js). This can be used to to address questions like **What is a X?** and **What is X used for?** or W**here would I put a X?**. It can also be used to resolve information too, like **What color is the sky?**.
-
-_![Warning](http://www.techspot.com/images2/buttons/info-red-icon.gif) Additional details & examples needed._
-
 ## World knowledge
 
 This is general shared or common knowledge.
@@ -35,7 +29,7 @@ _![Warning](http://www.techspot.com/images2/buttons/info-red-icon.gif) Additiona
 
 ## User knowledge
 
-This table is filled with details about users (facts and variables) through conversations and using `^save(key,value)` and `^createUserFact(s,p,o)`
+This table is filled with details about users (facts and variables) through conversations and using `^save("key","value")` and `^createUserFact("subject","predicate","object")`
 
 _![Warning](http://www.techspot.com/images2/buttons/info-red-icon.gif) Additional details & examples needed._
 

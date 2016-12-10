@@ -6,7 +6,7 @@
 
 ## What is SuperScript?
 
-SuperScript is a dialog system + bot engine for creating human-like conversation chat bots. It exposes an expressive script for crafting dialogue and features text-expansion using WordNet and information retrieval and extraction using ConceptNet.
+SuperScript is a dialog system and bot engine for creating human-like conversation chat bots. It exposes an expressive script for crafting dialogue and features text-expansion using WordNet and information retrieval and extraction using ConceptNet.
 
 ## What comes in the box
 
@@ -19,19 +19,27 @@ SuperScript is a dialog system + bot engine for creating human-like conversation
 * [WordNet](http://wordnet.princeton.edu/), a database for word and concept expansion.
 
 ## Where can I use this?
-SuperScript is platform agnostic. There are example clients for Slack and Telnet and has been tested on Twillio, IRC, Slack, WebRTC, SocketIO, Telegram and TCP.
- 
+
+SuperScript is platform agnostic. There are example clients for Slack and Telnet and has been tested on Twilio, IRC, Slack, WebRTC, SocketIO, Telegram and TCP.
+
 ## How it works
 
-The message pipeline contains many steps, and varies from other implementations. When input comes into the system we convert the input into a message object. The message object contains multiple permutations of the original object and has been analyzed for parts of speech and question classification. The message is first handled by the reasoning system, before being sent to the dialog engine for processing.
+When a bot receives a message, it will first create a message object using the [ss-message](https://github.com/superscriptjs/ss-message) library. By default, some basic analysis like word stemming is performed, but you can write and plug in various extra features you wish to use in your message, such as NLP tagging or question classification.
+
+We then pass this to the dialog engine, which will look for a match to what the user has said using the message, any knowledge the bot has gained, and other mechanisms like whether it's a question, whether we're in a conversation, or any keywords in the user's message that correspond to certain topics.
+
+Once a trigger has been matched, its reply is processed, recorded in the database, and sent back to the user.
+
+All of these ideas are explored further in [[Under the Hood]].
 
 ## Glossary
 
-* **Topic**: the main entry point into your application. All your conversations start within a topic depending on what exactly was said the first topic could vary. SuperScript will continue to search topics until it finds a matching gambit, then replies. A topic includes one or more gambits, and each gambit includes at least one reply.
-* **Gambit**: a set of rules that tells the bot how to reply to a specific user action. In SuperScript, the gambit includes two parts: the input (the basis of the trigger that we match on) and one or more replies that the bot offers, either randomly or under specific conditions.
-* **Trigger**: a rule that analyzes the user input and tries to match specific conditions.
+* **Topic**: a way to logically group one or more gambits that are about a certain topic, such as football or fishing. All your conversations start within a topic. SuperScript will continue to search topics until it finds a matching trigger and reply.
+* **Gambit**: a trigger, one or more replies, and any additional rules that tell the bot how to reply to a specific input, such as filters.
 * **Input**: the message sent by the user to the bot.
-* **Reply**: a specific reply given by the bot under certain conditions, and is part of a gambit. A reply can also have a series of gambits attached to them thus creating a thread of conversation.
+* **Trigger**: a string that is matched against the user's input in order to work out how to respond.
+* **Reply**: a specific reply given by the bot under certain conditions.
+* **Conversation**: a set of gambits that will only match if a previous gambit in the conversation chain has already been matched.
 
 ## Installing
 

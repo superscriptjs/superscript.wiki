@@ -4,7 +4,7 @@
 
 # Technical Details
 
-SuperScript is quite different from other chatbot scripts, despite being inspired by RiveScript and Chatscript
+SuperScript is quite different from other chatbot implementations, despite being inspired by RiveScript and Chatscript.
 
 #### Architecture
 
@@ -33,7 +33,7 @@ Making sure everything is working can be time consuming and frustrating. Start w
 $  DEBUG=*,-Utils node_modules/superscript/bin/parse.js
 ```
 
-This means "let's see everything in console logs, except things from the Util library". During the parse setup, we will load **normalizer**, parse each line, then sort the results prior to saving them. Once you are confident all files have been properly parsed, you will have a `data.json` file (or some other file if you choose to output to a different name).
+This means "let's see everything in console logs, except things from the Util library". During the parse setup, we will load `bot-lang`, parse each line of the user's script, then sort the results prior to saving them. Once you are confident all files have been properly parsed, you will have a `data.json` file (or some other file if you choose to output to a different name).
 
 Make sure the file is not empty, null or incomplete. It should have a few sections and each trigger you entered will be in their along with extra metadata.
 
@@ -46,7 +46,7 @@ $  DEBUG=*,-Utils node server.js
 Assuming you copied over the telnet server example, here is output from my example bot Brit.
 
 ```
-DEBUG=*,-Utils node server.js 
+DEBUG=*,-Utils node server.js
 Script Loading Plugin +0ms ./plugins oppisite
 Script Loading Plugin +3ms ./plugins rhymes
 Script Loading Plugin +0ms ./plugins syllable
