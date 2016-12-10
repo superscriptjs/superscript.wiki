@@ -12,14 +12,15 @@ We have seen examples of replies in some of the examples on the [[Triggers]] pag
 + Hello *
 - Hi, good to see you!
 ```
-If you write more replies, the system will choose a random one, deliver it to the user and then discard it, so it is never used again. If the user asks the same question again, they will be delivered one of the remaining answers and that answer is discarded too. This process repeats until there are no more answers, so it is a good idea to have a few replies for every trigger. This will also keep your dialogue less robotic and more natural. (Note: the system only checks for the past 10 messages when it discards replies).
+If you write more replies, the system will choose a random one, deliver it to the user and then discard it, so it is never used again for that user. If the user asks the same question again, they will be delivered one of the remaining replies and that reply is discarded too. This process repeats until there are no more replies, so it is a good idea to have a few replies for every trigger. This will also keep your dialogue less robotic and more natural. (Note: the system only checks for the past 10 messages when it discards replies).
 ```
 + Hello *
 - Hi, good to see you!
 - Hey, welcome back!
 - Hello to you too!
 ```
-If we don’t want an answer to be discarded from a set of replies, we can add `{keep}` in front of it. This is especially useful in conversations, or to make sure the user gets a reply anytime. Also, this is recommended if the trigger is very open (i.e. `*`), to make sure there is always a fallback reply.
+If we don’t want an answer to be discarded from a set of replies, we can add `{keep}` in front of it. `{keep}` can also be applied to the topic, or passed in as an default superscript option called `editMode` default option is false.
+
 ```
 + Hello *
 - {keep} Hi, good to see you!
@@ -67,9 +68,9 @@ You will also have the *previous* captured data available.
 
 // Next reply
 + what is my name
-- You just said it was <pcap1>
+- You just said it was <p1cap1>
 ```
-`<pcap>` is previous captured data.
+`<pNcapM>` is previous captured data. Where `N` is the previous volley in the conversation. And `M` is the captured offset.
 
 
 * Generic wildcards and optionals are not captured.
