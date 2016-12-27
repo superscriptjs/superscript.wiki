@@ -6,7 +6,7 @@ Back to [[Plugins and Functions]]
 
 ## Topic functions
 
-#### ^respond()
+#### ^respond(<topic_name>)
 
 The `^respond("topic_name")` function is used in the reply it takes the current input and check it against the selected topic more matches. Once it gets to the end of the topic it will unwind its way back and continue checking in the normal path.
 
@@ -64,6 +64,7 @@ When the user says `I am not a robot!` the system will match it with the `* i *`
 
 < topic
 ```
+Since the trigger is just like any other match, we use a double underbar to indicate it is special. This notation is not required in your scripts.
 
 ## User facts functions
 
@@ -109,7 +110,7 @@ Returns day of week (Monday, Tuesday)
 #### ^getMonth()
 Returns month (January)
 
-## Math.js plugin
+## [WARNING - THIS HAS BEEN REMOVED IN V1] Math.js plugin
 
 Allows performing various math functions
 

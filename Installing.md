@@ -44,7 +44,7 @@ The `parse` step is another script that will compile your SuperScript script int
 ```
 
 
-### Cloning a template
+### Or cloning the getting started REPO.
 
 Alternatively, check out the [`hello-superscript`](https://github.com/silentrob/hello-superscript) repo for a clean starting point to building your own bot. There's no guarantee at present that this is using the latest version of SuperScript. If you've built a bot that you think would make a great template for users to get started with, feel free to add it to this page!
 
