@@ -52,6 +52,19 @@ The final reply will be `We are done`. The above example is contrived, remember 
 
 There will be an entire new section on custom functions, but for now, explore the inside the `plugins` folder and review the test suite to get a better picture of some of the things possible.
 
+### Returning props to send back in the final message
+
+Let's say want to attach a video link to send back alongside the usual bot's reply. Instead of calling `callback` with the string you want in the message, you can pass back an object instead, like this:
+
+```javascript
+exports.getVideo = function getVideo(cb) {
+  cb(null, {
+    video: "https://youtu.be/dQw4w9WgXcQ",
+    text: "this will appear in the bot's reply"
+  });
+}
+```
+
 ### Filters
 
 Filters are functions used to filter out replies or triggers from being used. They are like using conditional logic in your app, and are actually functions (plugins) which return a TRUE or FALSE value. In the SuperScript Editor, filters have their own text box with an auto complete.
@@ -62,7 +75,7 @@ Filters are functions used to filter out replies or triggers from being used. Th
 - {^functionX(false)} You’re lying, you’re not <cap>!
 ```
 
-In this example the ^functionX() is evaluated when we are making the decision to pick a reply. Let's see a real example based on one of the Loebner questions.
+In this example the `^functionX()` is evaluated when we are making the decision to pick a reply. Let's see a real example based on one of the Loebner questions.
 ```
 + my name is <name>
 - {^hasName(false)} ^save("name",<cap1>) Nice to meet you, <cap1>!

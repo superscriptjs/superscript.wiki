@@ -8,6 +8,7 @@
 We have seen examples of replies in some of the examples on the [[Triggers]] page. Replies appear exactly as they are written - grammar, mistakes and all.
 
 ### Basic replies
+
 ```
 + Hello *
 - Hi, good to see you!
@@ -27,7 +28,26 @@ If we don’t want an answer to be discarded from a set of replies, we can add `
 - Hey, welcome back!
 - Hello to you too!
 ```
+
+You can also set `{keep}` on a gambit to keep all the replies without writing `{keep}` for each individually:
+
+```
++ {keep} Hello *
+- I'll keep this reply!
+- And this one too.
+```
+
+Replies are chosen randomly by default. If you'd like them to instead appear in the order they were written, just add the `{ordered}` flag to the gambit like so:
+
+```
++ {ordered} I like cats
+- I'll say this first.
+- The next time you ask me, I'll say this.
+- The time after that, I'll say this.
+```
+
 Longer replies can be split over more lines using the continuation `^` token. Line breaks can be achieved by adding `\n`:
+
 ```
 + Hello *
 - Hi, good to see you!\n
@@ -38,15 +58,19 @@ Longer replies can be split over more lines using the continuation `^` token. Li
 + Hello there
 - Hi, good to see you!\nHow are you today?
 ```
+
 You can use alternates in replies, same as in inputs:
+
 ```
 - Hi, (good|great) to see you!
 ```
+
 will reply with `Hi, good to see you!` or `Hi, great to see you!`. This allows you to be more diverse in replies, without writing separate replies.
 
 
 ## Capturing data from the input line
 Sometimes you want to return the result of what was said back to the user in the reply. This is easily done by using the `<cap>` tag in replies.
+
 ```
 + my name is *2
 - Nice to meet you, <cap>!
@@ -55,6 +79,7 @@ Sometimes you want to return the result of what was said back to the user in the
 In the above example, the input `My name is John Doe` will trigger a reply `Nice to meet you, John Doe!`
 
 If you have more than one thing you want to capture, just add a number to the `<cap>`:
+
 ```
 + *1 is taller than *2
 - Are you sure that <cap1> is taller than <cap2>?
@@ -71,7 +96,6 @@ You will also have the *previous* captured data available.
 - You just said it was <p1cap1>
 ```
 `<pNcapM>` is previous captured data. Where `N` is the previous volley in the conversation. And `M` is the captured offset.
-
 
 * Generic wildcards and optionals are not captured.
 * Variable length, precise length, min-max wildcards, alternates, wordnet keywords and parts of speech are captured.

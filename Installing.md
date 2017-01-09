@@ -26,13 +26,12 @@ cd myBotName
 npm install
 ```
 
-This will create a bot in a new 'myBotName' folder in your current directory. You can specify the clients you want with the `--clients` flag (currently bot-init only supports Slack and Telnet).
+This will create a bot in a new 'myBotName' folder in your current directory. You can specify the clients you want with the `--clients` flag.
 
-Then all you need to do is parse the example script, build the server, and run!
+Then all you need to do is parse the example script, and start the server! (Starting the server will automatically build it for you.)
 
 ```
-parse
-npm run build
+npm run parse
 npm run start
 ```
 

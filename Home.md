@@ -8,18 +8,22 @@
 
 SuperScript is a dialog system and bot engine for creating human-like conversation chat bots. It exposes an expressive script for crafting dialogue and features text-expansion using WordNet and information retrieval using a LevelDB graph system.
 
+## Why SuperScript?
+
+SuperScript's power comes in its topics and conversations, which mimic typical human conversations. If you're looking to create complex conversations with branching dialogue, or recreate the natural flow of talking about different topics, SuperScript is for you!
+
 ## What comes in the box
 
-* Dialog engine
-* Multi-user platform for easy integration with group chat systems
-* Message pipeline with POS tagging, sentence analysis and question tagging
-* Extensible plugin architecture
-* A built in graph database using LevelDB and each user has their own SubLevelDB.
+* Dialog engine.
+* Multi-user platform for easy integration with group chat systems like Slack.
+* Message pipeline with NLP tech such as POS tagging, sentence analysis and question tagging.
+* Extensible plugin architecture to call your own APIs or do your own NLP if you want to!
+* A built in graph database using LevelDB. Each user has their own sub-level, allowing you to define complex relationships between entities.
 * [WordNet](http://wordnet.princeton.edu/), a database for word and concept expansion.
 
 ## Where can I use this?
 
-SuperScript is platform agnostic. There are example clients for Slack and Telnet and has been tested on Twilio, IRC, Slack, WebRTC, SocketIO, Telegram and TCP.
+SuperScript is platform agnostic. There are example clients for Slack, Telnet, Express, Twilio, Telegram and Hangout. If you're feeling adventurous, you could even write your own middleware for [BotKit](https://github.com/howdyai/botkit) and deploy it to Facebook Messenger, Slack and Microsoft Bot Framework all at once!
 
 ## How it works
 

@@ -6,12 +6,13 @@
 # Knowledge
 
 This introduces a new element called **facts**. Facts are triples aiming to provide common knowledge to your bot. They can be also used in generating part of a reply, by replacing a word in the reply.
+
 ```
 + I like ~sport
 - Really? Wow, I like ~sport, too!
 ```
 
-In the above example `~sport` is expanded **in both the gambit and reply**, and resolved to a sport defined either in Wordnet or the facts DB. (For more technical details see [sfacts](https://github.com/silentrob/sfacts)).
+In the above example `~sport` is expanded **in both the gambit and reply**, and resolved to a sport defined either in Wordnet or the facts DB. (For more technical details see [sfacts](https://github.com/superscriptjs/sfacts)).
 
 _![Warning](http://www.techspot.com/images2/buttons/info-red-icon.gif) Additional details & examples needed._
 

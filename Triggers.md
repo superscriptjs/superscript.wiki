@@ -26,7 +26,7 @@ For example, the following rules are all identical:
 + HELLO BOT
 ```
 
-> **Note**: as of v1.0.0, punctuation is no longer removed. Adding punctuation to a trigger now implies that you specifically expect punctuation to be in a user input for it to match.
+> **Note**: We strip punctuation out of any user messages at runtime, so it's clearer if you write triggers without punctuation.
 
 Inputs are processed by [bot-lang](https://github.com/bot-ai/bot-lang) to make them easy to understand for a bot. This performs tasks such as:
 
