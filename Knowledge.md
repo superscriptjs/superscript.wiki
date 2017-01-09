@@ -83,24 +83,32 @@ Then we define how the fact should be created `^createfact(^arg1 opposite ^arg2)
 
 The data section below is a space delimited list with `_` for spaces.
 
+We provide one other varient to this syntax where the data can also contain an array of terms.
 
-## World knowledge
+```
+table: ~colorof (^color ^object)
+^createfact(^object color ^color)
 
-This is general shared or common knowledge.
+ DATA:
+ green [grass leaf plant emerald ~plants turtle parsley topaz]
+ blue [sky water bluebell blue_screen_of_death blue_jeans jeans blueberry ocean sea lake ink blue_jay  eye]
+ ```
 
-_![Warning](http://www.techspot.com/images2/buttons/info-red-icon.gif) Additional details & examples needed._
-
-## Bot knowledge
-
-This table represents things the bot knows about itself.
-
-_![Warning](http://www.techspot.com/images2/buttons/info-red-icon.gif) Additional details & examples needed._
+ Here we create a fact for each item in the list.
 
 ## User knowledge
 
-This table is filled with details about users (facts and variables) through conversations and using `^save("key","value")` and `^createUserFact("subject","predicate","object")`
+From within SuperScript, you can save data directly to the fact system by using a plugin function `save`, `createFact` or `createUserFact`.
 
-_![Warning](http://www.techspot.com/images2/buttons/info-red-icon.gif) Additional details & examples needed._
+### Save / Get
+Save is a key/value semantic sugar on top of SVO using the user_id as the 'verb'.
+`^save("key","value")`
+
+Get will fetch the item for the user `^get("key")`
+
+### createUserFact / queryUserFact
+If you want to use the entire triple, you can call `^createUserFact("subject","verb","object")`.
+And to fetch data use `^queryUserFact("subject", "verb")` This method will actually search "subject" / "verb" and fall back to "obect" / "verb" if that fails.
 
 ***
 Continue to [[Under the Hood]]
