@@ -7,7 +7,7 @@
 For conversation to really flow you need to have more then one exchange. We use a `%` command to recall the previous thing said and continue to build off of that. The `%` line is not case sensitive and can include wildcards (to search for a partial match, especially when previous replies are complex or contain functions and filters):
 
 ```
-+ * 
++ *
 - What is your favorite color?
 
   + *1
@@ -94,7 +94,6 @@ Key takeaways:
 * Bot eliminates only gambits for which `LastReply` does not match the `%` line rule.
 * Gambits without a `%` rule are considered when matching a reply.
 * The order for matching is similar with the order of the gambits.
-* ...
 
 ***
 Continue to [[Topics]]

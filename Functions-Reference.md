@@ -6,18 +6,18 @@ Back to [[Plugins and Functions]]
 
 ## Topic functions
 
-#### ^respond()
+#### ^respond(<topic_name>)
 
-The `^respond(topic_name)` function is used in the reply it takes the current input and check it against the selected topic more matches. Once it gets to the end of the topic it will unwind its way back and continue checking in the normal path.
+The `^respond("topic_name")` function is used in the reply it takes the current input and check it against the selected topic more matches. Once it gets to the end of the topic it will unwind its way back and continue checking in the normal path.
 
 ```
 > topic random
 
   + * i *
-  - ^respond(i_topic)
+  - ^respond("i_topic")
 
   + * you *
-  - ^respond(you_topic)
+  - ^respond("you_topic")
 
 < topic
 
@@ -42,17 +42,17 @@ The `^respond(topic_name)` function is used in the reply it takes the current in
 < topic
 ```
 
-When the user says **I am not a robot!** the system will match it with the `* i *` rule and look first for a reply in gambits in the **i_topic** topic
+When the user says `I am not a robot!` the system will match it with the `* i *` rule and look first for a reply in gambits in the `i_topic` topic
 
-#### ^topicRedirect(topic_name,trigger)
+#### ^topicRedirect("topic_name","trigger")
 
-`^topicRedirect(topic,trigger)` is used in the reply and is very similar to reply redirects except they redirect you to a reply in a specific topic.
+`^topicRedirect("topic","trigger")` is used in the reply and is very similar to reply redirects except they redirect you to a reply in a specific topic.
 
 ```
 > topic random
 
   + say something random
-  - ^topicRedirect(something_random,__say__)
+  - ^topicRedirect("something_random","__say__")
 
 < topic
 
@@ -64,24 +64,25 @@ When the user says **I am not a robot!** the system will match it with the `* i 
 
 < topic
 ```
+Since the trigger is just like any other match, we use a double underbar to indicate it is special. This notation is not required in your scripts.
 
 ## User facts functions
 
-#### ^save(key,value)
+#### ^save("key","value")
 
 Saves a user variable, let's say the first name:
 
 ```
 + [my name is] *1
-- Hello <cap>! ^save(firstName,<cap>)
+- Hello <cap>! ^save("firstName",<cap>)
 ```
 
 #### ^get(key)
 
-Returns a saved user variable. If in the previous example the user said **My name is Rob** and the bot defined a user variable `firstName` with the value **Rob**, then this example will recall it and the bot will reply **Hello Rob. Nice to see you again!**
+Returns a saved user variable. If in the previous example the user said `My name is Rob` and the bot defined a user variable `firstName` with the value `Rob`, then this example will recall it and the bot will reply `Hello Rob. Nice to see you again!`
 ```
 + hello *
-- Hello ^get(firstName). Nice to see you again!
+- Hello ^get("firstName"). Nice to see you again!
 ```
 
 ## Time.js plugin
@@ -109,7 +110,7 @@ Returns day of week (Monday, Tuesday)
 #### ^getMonth()
 Returns month (January)
 
-## Math.js plugin
+## [WARNING - THIS HAS BEEN REMOVED IN V1] Math.js plugin
 
 Allows performing various math functions
 
