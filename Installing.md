@@ -32,7 +32,9 @@ Then all you need to do is parse the example script, and start the server! (Star
 
 ```
 npm run parse
-npm run start
+// npm run start-<client_name>
+npm run start-telnet
+npm run start-express
 ```
 
 The `parse` step is another script that will compile your SuperScript script into a JSON file. By default, it will look in the `chat` folder. Have a look in there for the example script. You can try adding some more rules:
