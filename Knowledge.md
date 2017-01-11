@@ -45,14 +45,17 @@ Concepts are defined like this:
 The file we store them in should end in `.top` ie: `sports.top`
 
 ```
-concept: ~sport (~aerial_sports ~combat_sports ~equestrian_sports ~gymnastics ~minor_outdoor_activities ~mountain_sports ~precision_sports ~skate_sports ~sports_ball ~sports_raquet ~track_field_sport ~water_sports ~winter_sports ~wnsport  sport team )
+concept: ~sport (~aerial_sports ~combat_sports ~equestrian_sports ~gymnastics ~minor_outdoor_activities
+~mountain_sports ~precision_sports ~skate_sports ~sports_ball ~sports_raquet ~track_field_sport 
+~water_sports ~winter_sports ~wnsport  sport team )
 ```
 
 All concept must start with a `~`.
 
 We would then further define the linked concepts elsewhere in the file ie:
 ```
-concept: ~combat_sports (aikido boxing capoeira fencing judo jujitsu jujutsu karate kendo kung_fu martial_art~1 shinjutsu sumo wrestling )
+concept: ~combat_sports (aikido boxing capoeira fencing judo jujitsu jujutsu
+ karate kendo kung_fu martial_art~1 shinjutsu sumo wrestling )
 ```
 So when we use `~sport` in our script, we know the term could be one of aerial_sport, combat_sports, equestirian_sports etc.
 
@@ -91,7 +94,8 @@ table: ~colorof (^color ^object)
 
  DATA:
  green [grass leaf plant emerald ~plants turtle parsley topaz]
- blue [sky water bluebell blue_screen_of_death blue_jeans jeans blueberry ocean sea lake ink blue_jay  eye]
+ blue [sky water bluebell blue_screen_of_death blue_jeans jeans blueberry 
+ocean sea lake ink blue_jay  eye]
  ```
 
  Here we create a fact for each item in the list.
