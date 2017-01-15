@@ -41,7 +41,7 @@ Next, go to the 'resources' tab on the Heroku dashboard and look for the 'mLab' 
 
 You can also run ```heroku addons:create mongolab --app YOUR-APP-NAME``` on the command line to create the mongo database.
 
-Now, there are two extra options you need to add to `server-express.js` to get it up and running on Heroku as opposed to locally and these are:
+Now, there are two extra options you need to add to `server-express.js` to get it up and running on Heroku as opposed to locally. The following should be added to the server-express.js in the `src` directory:
 
 ```
 const options = {
@@ -50,7 +50,7 @@ const options = {
 };
 ```
 
-`logPath` disables writing to the file system (which Heroku doesn't support) and setting the Mongo URI sets it to the `mLab` instance we just created.
+`logPath` disables writing to the file system (which Heroku doesn't support) and setting the Mongo URI sets it to the `mLab` instance we just created. Don't forget to run ```npm run build``` after making this change so it is applied to the live script in the lib directory.
 
 Heroku also needs to know which script to run. You can either add a Procfile, or more simply, add a new script to the generated package.json:
 
