@@ -21,6 +21,8 @@ npm run parse
 npm run start-express
 ```
 
+_Note: you need to have an instance of mongo running locally, or you will get an error._
+
 This will install dependencies, parse the example script, build the server's source code and start up the server for you, by default on http://localhost:5000.
 
 Go ahead and send a message to your bot to double-check it works, by providing the message as the `message` query parameter in the URL string like this: http://localhost:5000/superscript?message=hi
