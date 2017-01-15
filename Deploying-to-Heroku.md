@@ -39,6 +39,8 @@ Then, follow the instructions to add `heroku` as a remote to your repo.
 
 Next, go to the 'resources' tab on the Heroku dashboard and look for the 'mLab' add-on. Create a new free instance. This'll be for the database to store all your bot's juicy chat and facts.
 
+You can also run ```heroku addons:create mongolab --app YOUR-APP-NAME``` on the command line to create the mongo database.
+
 Now, there are two extra options you need to add to `server-express.js` to get it up and running on Heroku as opposed to locally and these are:
 
 ```
@@ -49,6 +51,12 @@ const options = {
 ```
 
 `logPath` disables writing to the file system (which Heroku doesn't support) and setting the Mongo URI sets it to the `mLab` instance we just created.
+
+Heroku also needs to know which script to run. You can either add a Procfile, or more simply, add a new script to the generated package.json:
+
+``` "start": "node lib/server-express.js" ```
+
+To verify that everything is running, you can run ```heroku local``` which will attempt to use the heroku process to run locally.
 
 Next, `git add .`, `git commit -m "Make it come alive"`, `git push heroku master` and wait for it to come online.
 
