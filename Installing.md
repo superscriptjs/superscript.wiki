@@ -37,7 +37,9 @@ npm run start-telnet
 npm run start-express
 ```
 
-The `parse` step is another script that will compile your SuperScript script into a JSON file. By default, it will look in the `chat` folder. Have a look in there for the example script. You can try adding some more rules:
+This will start the server. You then need to connect to a client to be able to talk to your bot! If you're using the telnet client, you'll need to open up a new Terminal tab, and run `telnet localhost 2000`.
+
+Note: The `parse` step is a bin script that will compile your SuperScript script into a JSON file. By default, it will look in the `chat` folder. Have a look in there for the example script. You can try adding some more rules:
 
 ```
 + hello world
