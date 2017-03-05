@@ -61,3 +61,15 @@ To verify that everything is running, you can run ```heroku local``` which will 
 Next, `git add .`, `git commit -m "Make it come alive"`, `git push heroku master` and wait for it to come online.
 
 Tada! You should now be able to just go to https://hal9000-chatbot.herokuapp.com/superscript?message=hi to see your bot in action!
+
+## Deploy to Heroku Button
+
+There are Deploy to Heroku buttons for Express and Slack now https://github.com/bmann/superscript-heroku
+
+## Other Heroku Issues
+
+You can run Cleanup directly on heroku:
+
+`heroku run node_modules/.bin/cleanup`
+
+HOWEVER, there is currently an error because Cleanup is looking for MONGO_URI rather than MONGODB_URI. You can copy your existing MONGODB_URI config variable and add it to Heroku as MONGO_URI and this will work normally.
