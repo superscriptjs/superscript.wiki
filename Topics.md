@@ -11,7 +11,7 @@ A topic is way to group triggers and replies together in some arbitrary, or logi
 You can create new topics using the editor, or the following SuperScript syntax:
 
 ```
-> topic:system:keep topic_name (keyword_1 keyword_2)
+> topic topic_name (keyword_1 keyword_2) {system, keep}
 
   + *
   - Hello!
