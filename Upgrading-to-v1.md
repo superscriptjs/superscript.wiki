@@ -9,6 +9,7 @@ There are a number of breaking changes introduced in v1 that you need to be awar
 > **Warning**: This may not be a comprehensive list, as so much has changed that it has been hard to track. If you find any behaviour that has changed, please do edit this page!
 
 * Topic names may no longer have a `~` in them, to prevent mixups with WordNet expansions.
+* Topic flags should now be included within {}. So instead of 1> topic:system:keep topic_name` use `> topic topic_name {system, keep}`
 * Gambit filter functions now use braces to be consistent with reply filters: `{^plugin()}` instead of `^plugin()`.
 * Questions no longer use question subtypes such as `?:YN` or `?:ENT:abbv`. Now use the `?` token by itself.
 * Phrases are no longer transformed to phrases like `~emohello` or `~emogoodbye`. Instead, these are now properties of the message object as `message.tags` that you can access in plugin functions. To maintain the same behaviour, you can change:
