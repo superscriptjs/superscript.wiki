@@ -125,4 +125,16 @@ Besides using the above inline redirect, replies can use redirect functions:
 
 More details about these functions [are here](https://github.com/silentrob/superscript/wiki/Functions-Reference#respond). All of these things can be nested in any order to create even more complex rules and conversations. For example, a reply can redirect to another gambit which calls a function that changes the topic and searches for another topic to find a matching gambit.
 ***
+
+## Comments
+SuperScript supports C Style comments inside your scripts should you want to add a note or describe what your trigger is trying to match.
+
+`// This is a single line comment.`
+
+```
+/*
+ This is also a comment.
+*/
+```
+
 Continue to [[Conversations]]
