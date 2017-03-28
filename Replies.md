@@ -124,7 +124,6 @@ Besides using the above inline redirect, replies can use redirect functions:
 * Replies can use a `topicRedirect(topicName,trigger)` function to redirect to a certain gambit in another topic.
 
 More details about these functions [are here](https://github.com/silentrob/superscript/wiki/Functions-Reference#respond). All of these things can be nested in any order to create even more complex rules and conversations. For example, a reply can redirect to another gambit which calls a function that changes the topic and searches for another topic to find a matching gambit.
-***
 
 ## Sub Replies
 
@@ -151,6 +150,8 @@ console.log(message.subReplies)
   { delay: '0', string: 'Let me know if you need anything!' }
 ]
 ```
+
+***
 
 ## Comments
 SuperScript supports C Style comments inside your scripts should you want to add a note or describe what your trigger is trying to match.
