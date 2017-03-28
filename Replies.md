@@ -127,15 +127,19 @@ More details about these functions [are here](https://github.com/silentrob/super
 ***
 
 ## Sub Replies
+> Note: This is just a suggestion
 
 If you would like to send messages in chunks, you can use the following syntax:
 
 ```
 + hello
-- Hey there!
-^ Nice to meet you.
-^ Let me know if you need anything!
+- {delay=0} Hey there!\n
+^ {delay=0} Nice to meet you.\n
+^ {delay=0} Let me know if you need anything!
 ```
+
+Delay suggests to the client, how long to wait for the message to appear.
+> Note: This is just a suggestion, you are responsible for timing the messages in your client application.
 
 On your client, you can access the array of messages in the `subReplies` property of the [[Messages]] Object
 
