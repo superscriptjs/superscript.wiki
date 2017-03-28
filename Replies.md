@@ -136,7 +136,7 @@ If you would like to send messages in chunks, you can use the following syntax:
 ^ {delay=0} Let me know if you need anything!
 ```
 
-*delay*: Suggests to the client, how long to wait for the message to appear.
+**delay**: Suggests to the client, how long to wait for the message to appear.
 > Note: This is just a suggestion, you are responsible for timing the messages in your client application.
 
 On your client, you can access the array of messages in the `subReplies` property of the [ss-message](https://github.com/superscriptjs/ss-message) object
