@@ -59,7 +59,8 @@ const defaultOptions = {
   pluginsPath: `${process.cwd()}/plugins`,
   logPath: `${process.cwd()}/logs`,
   useMultitenancy: false,
-  conversationTimeout: 1000 * 300,
+  conversationTimeout: 1000 * 300, // time window to checkout conversation with lastReply
+  historyCheckpoints: 10 // look back history data to drop unkeep replies
 };
 ```
 
