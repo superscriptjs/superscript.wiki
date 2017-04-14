@@ -19,7 +19,7 @@ Let's walk through this example:
 
 1. The user says something, and this is matched by the `*` generic wildcard. The bot then replies with **What is your favorite color?**.
 2. When the next input from the user comes into the system, we first check the history and see if the previous reply has more dialogue. This is noted by the `% What is your favorite color?` line in SuperScript.
-3. We then pull the next trigger, in this case it is `*1*` meaning one word. The bot then replies with **<cap> is my favorite color, too!** (where <cap> is the user input).
+3. We then pull the next trigger, in this case it is `*1*` meaning one word. The bot then replies with **\<cap\> is my favorite color, too!** (where \<cap\> is the user input).
 
 Please note that:
 * In the current version of SuperScript, the line with the previous reply match (the `%` line) comes after, and not before, the matching gambit with `+` command
