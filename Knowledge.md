@@ -18,7 +18,7 @@ When passed into the parser, we allow terms to be expanded to be more expressive
 
 In the above example `~sport` is expanded **in both the gambit and reply**, and resolved to a sport defined either in Wordnet or the facts DB. (For more technical details see [sfacts](https://github.com/superscriptjs/sfacts)).
 
-To use this part of the system, you first need to pass in some options to the superscript engine, specifically `factSystem` object literal with `importData` which is an array of files, and a `clean` boolean to tell superscript to reload the data on relad. We store the underlining fact data in MongoDB.
+To use this part of the system, you first need to pass in some options to the superscript engine, specifically `factSystem` object literal with `importData` which is an array of files, and a `clean` boolean to tell superscript to reload the data on reload. We store the underlining fact data in MongoDB.
 
 ```
 const superscript = require('superscript');
