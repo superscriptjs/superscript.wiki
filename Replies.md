@@ -62,7 +62,7 @@ Longer replies can be split over more lines using the continuation `^` token. Li
 You can use alternates in replies, same as in inputs:
 
 ```
-- Hi, (good|great) to see you!
+- Hi, ((good|great)) to see you!
 ```
 
 will reply with `Hi, good to see you!` or `Hi, great to see you!`. This allows you to be more diverse in replies, without writing separate replies.
