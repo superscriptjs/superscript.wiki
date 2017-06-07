@@ -81,7 +81,7 @@ In this example the `^functionX()` is evaluated when we are making the decision 
 - {^hasName(false)} ^save("name",<cap1>) Nice to meet you, <cap1>!
 - {^hasName(true)}  I know, you already told me your name!
 ```
-### Out of bound data
+### Out of band data
 
 We can pass extra metadata back to the client, using a specific function, `^addMessageProp("key","value")`. The reply object can have extra properties added on from any reply.
 
