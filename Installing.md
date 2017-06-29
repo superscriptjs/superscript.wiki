@@ -28,7 +28,7 @@ npm install
 
 This will create a bot in a new 'myBotName' folder in your current directory. You can specify the clients you want with the `--clients` flag.
 
-Then all you need to do is parse the example script, and start the server! (Starting the server will automatically build it for you.) Ensure sure that mongo is running first. (E.g., `sudo mongod`.)
+Then all you need to do is parse the example script, and start the server! (Starting the server will automatically build it for you.) Ensure that mongo is running first. (E.g., `sudo mongod`.)
 
 ```
 npm run parse
