@@ -63,9 +63,9 @@ Also, `~sport` does not match `sport` directly since it uses a isA relationship,
 
 ### Tables
 
-Table files should end in `.tbl` ie: `opptisites.tbl`
+Table files should end in `.tbl` ie: `opposites.tbl`
 
-Tables have 2 sections, the header definition, and DATA here is an example of oppisites.tbl:
+Tables have 2 sections, the header definition, and DATA here is an example of opposites.tbl:
 ```
 table: ~opposites (^arg1 ^arg2)
 ^createfact(^arg1 opposite ^arg2)
