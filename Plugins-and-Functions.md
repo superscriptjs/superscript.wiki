@@ -29,14 +29,16 @@ exports.getWeather = function getWeather(city, cb) {
 
 You can have more than one function in a reply, so this is also valid:
 ```
-+ It is ^callFunction1() and ^callFunction2()
++ ...
+- It is ^callFunction1() and ^callFunction2()
 ```
 
 ### Nesting functions
 
 The results of the callback will replace the function name. You can even nest functions within callback replies, so this is valid too.
 ```
-+ ^nestedAFunction()
++ ...
+- ^nestedAFunction()
 ```
 
 ```javascript
